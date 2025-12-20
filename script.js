@@ -21,9 +21,13 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
+            const navHeight = document.querySelector('.navbar').offsetHeight;
+            // Для секции about нужен больший отступ, чтобы заголовок был полностью виден
+            const extraOffset = target.id === 'about' ? 60 : 20;
+            const targetPosition = target.offsetTop - navHeight - extraOffset;
+            window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
             });
         }
     });

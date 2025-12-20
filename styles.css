@@ -125,6 +125,7 @@ body {
     text-align: center;
     color: var(--white);
     overflow: hidden;
+    scroll-margin-top: 100px;
 }
 
 .hero-background {
@@ -224,8 +225,9 @@ body {
 
 /* About Section */
 .about {
-    padding: 150px 0 100px 0;
+    padding: 220px 0 100px 0;
     background: var(--white);
+    scroll-margin-top: 150px;
 }
 
 .section-title {
@@ -273,6 +275,36 @@ body {
     line-height: 1.8;
     color: var(--text-light);
     margin-bottom: 40px;
+}
+
+.about-description p {
+    margin-bottom: 1.5rem;
+}
+
+.about-description p:last-child {
+    margin-bottom: 0;
+}
+
+.about-intro {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 1.8rem !important;
+}
+
+.about-fee {
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-top: 2rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.about-cta {
+    font-weight: 600;
+    color: #d91e4a;
+    margin-top: 1.5rem !important;
+    font-size: 1.25rem;
+    text-shadow: 0 1px 2px rgba(217, 30, 74, 0.2);
 }
 
 .about-details {
@@ -327,6 +359,7 @@ body {
 .gallery {
     padding: 100px 0;
     background: var(--cream);
+    scroll-margin-top: 100px;
 }
 
 .gallery-grid {
@@ -476,6 +509,7 @@ body {
 .contact {
     padding: 100px 0;
     background: var(--white);
+    scroll-margin-top: 100px;
 }
 
 .contact-content {
@@ -529,7 +563,7 @@ body {
 }
 
 .social-link.email:hover {
-    background: var(--accent-color);
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
     color: var(--white);
 }
 
