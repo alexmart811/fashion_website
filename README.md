@@ -1,20 +1,20 @@
 # Fashion Model Portfolio
 
-Современный портфолио-сайт для fashion модели.
+Modern portfolio website for a fashion model.
 
-## Структура
+## Structure
 
-- `images/` - папка с фотографиями
-- `images.json` - конфигурация изображений
-- `index.html` - главная страница
-- `styles.css` - стили
-- `script.js` - функциональность
+- `images/` - folder with photos
+- `images.json` - image configuration
+- `index.html` - main page
+- `styles.css` - styles
+- `script.js` - functionality
 
-## Использование
+## Usage
 
-Добавьте фотографии в папку `images/` и обновите `images.json`.
+Add photos to the `images/` folder and update `images.json`.
 
-Для запуска используйте локальный сервер:
+To run locally, use a local server:
 ```bash
 python3 -m http.server 8000
 ```

@@ -3,17 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alexa Sark | Fashion Model Portfolio</title>
+    <title>Oleksa Seleznova | Fashion Model Portfolio</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">Alexa Sark</div>
+            <div class="logo">Oleksa</div>
             <ul class="nav-menu">
                 <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
@@ -28,12 +27,11 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-overlay"></div>
         <div class="hero-background" id="heroBackground" style="background-image: url('images/hero.jpg');"></div>
         <div class="hero-content">
-            <h1 class="hero-name">Alexa Sark</h1>
+            <h1 class="hero-name">Oleksa Seleznova</h1>
             <p class="hero-profession">Fashion Model</p>
             <p class="hero-bio">Photo model from Ukraine with acting background. Bringing emotion, expression, and storytelling to every creative project.</p>
             <a href="#gallery" class="cta-button">View Portfolio</a>
@@ -43,14 +41,13 @@
         </div>
     </section>
 
-    <!-- About Section -->
     <section id="about" class="about">
         <div class="container">
             <h2 class="section-title">About Me</h2>
             <div class="about-content">
                 <div class="about-text">
                     <div class="about-description">
-                        <p class="about-intro">Hi! My name is Oleksandra, you can call me Oleksa!</p>
+                        <p class="about-intro">Hi! My name is Oleksandra Seleznova, you can call me Oleksa!</p>
                         
                         <p>I'm a photo model from Ukraine, open to working with photographers, agencies and anyone with a strong creative vision. My background includes acting training, which helps me bring emotion and storytelling to every project.</p>
                         
@@ -80,24 +77,21 @@
                     </div>
                 </div>
                 <div class="about-image">
-                    <img id="aboutImage" src="" alt="Alexa Sark">
+                    <img id="aboutImage" src="" alt="Oleksa">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Gallery Section -->    
     <section id="gallery" class="gallery">
         <div class="container">
             <h2 class="section-title">Portfolio Gallery</h2>
             <p class="section-subtitle">A curated selection of my work</p>
             <div class="gallery-grid" id="galleryGrid">
-                <!-- Галерея будет загружена динамически из images.json -->
             </div>
         </div>
     </section>
 
-    <!-- Lightbox -->
     <div class="lightbox" id="lightbox">
         <span class="lightbox-close">&times;</span>
         <span class="lightbox-prev">&#8249;</span>
@@ -106,7 +100,6 @@
         <div class="lightbox-counter"></div>
     </div>
 
-    <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
             <h2 class="section-title">Get In Touch</h2>
@@ -139,46 +132,41 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025 Alexa Sark. All rights reserved.</p>
+            <p>&copy; <span id="currentYear">2025</span> Oleksa. All rights reserved.</p>
         </div>
     </footer>
 
     <script src="script.js"></script>
     <script>
-        // Загрузка изображений из JSON
         async function loadImages() {
             try {
                 const response = await fetch('images.json');
                 if (!response.ok) {
-                    throw new Error('Не удалось загрузить images.json');
+                    throw new Error('Failed to load images.json');
                 }
                 const data = await response.json();
                 
-                // Установка hero изображения
                 if (data.heroImage) {
                     const heroBg = document.getElementById('heroBackground');
                     if (heroBg) {
-                        // Предзагрузка изображения для проверки
                         const heroImg = new Image();
                         heroImg.onload = function() {
-                            console.log('Hero изображение загружено:', data.heroImage);
+                            console.log('Hero image loaded:', data.heroImage);
                             heroBg.style.backgroundImage = `url('${data.heroImage}')`;
                             heroBg.style.opacity = '1';
                         };
                         heroImg.onerror = function() {
-                            console.warn('Hero изображение не найдено:', data.heroImage, '- используется placeholder');
+                            console.warn('Hero image not found:', data.heroImage, '- using placeholder');
                             heroBg.style.backgroundImage = 'url(https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1920&h=1080&fit=crop)';
                         };
                         heroImg.src = data.heroImage;
                     } else {
-                        console.error('Элемент heroBackground не найден');
+                        console.error('heroBackground element not found');
                     }
                 }
                 
-                // Установка about изображения
                 if (data.aboutImage) {
                     const aboutImg = document.getElementById('aboutImage');
                     if (aboutImg) {
@@ -189,7 +177,6 @@
                     }
                 }
                 
-                // Загрузка галереи
                 if (data.gallery && data.gallery.length > 0) {
                     const galleryGrid = document.getElementById('galleryGrid');
                     if (galleryGrid) {
@@ -207,8 +194,6 @@
                             galleryGrid.appendChild(galleryItem);
                         });
                         
-                        // Инициализация lightbox после загрузки галереи
-                        // Небольшая задержка для загрузки изображений
                         setTimeout(() => {
                             if (typeof window.initGallery === 'function') {
                                 window.initGallery();
@@ -217,8 +202,7 @@
                     }
                 }
             } catch (error) {
-                console.error('Ошибка загрузки images.json:', error);
-                // Fallback на placeholder изображения
+                console.error('Error loading images.json:', error);
                 const heroBg = document.getElementById('heroBackground');
                 if (heroBg) {
                     heroBg.style.backgroundImage = 'url(https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1920&h=1080&fit=crop)';
@@ -226,34 +210,29 @@
             }
         }
         
-        // Проверка загрузки hero изображения при загрузке страницы
         window.addEventListener('load', function() {
             const heroBg = document.getElementById('heroBackground');
             if (heroBg) {
-                // Проверяем, что изображение загрузилось
                 const testImg = new Image();
                 const bgImage = heroBg.style.backgroundImage || 'url(images/hero.jpg)';
                 const imageUrl = bgImage.match(/url\(['"]?([^'"]+)['"]?\)/)?.[1] || 'images/hero.jpg';
                 
                 testImg.onload = function() {
                     heroBg.style.opacity = '1';
-                    console.log('Hero изображение успешно загружено:', imageUrl);
+                    console.log('Hero image loaded successfully:', imageUrl);
                 };
                 testImg.onerror = function() {
-                    console.warn('Hero изображение не загружено:', imageUrl);
+                    console.warn('Hero image not loaded:', imageUrl);
                 };
                 testImg.src = imageUrl;
             }
         });
         
-        // Загрузить изображения при загрузке страницы
         document.addEventListener('DOMContentLoaded', () => {
             loadImages().catch(error => {
-                console.warn('Ошибка загрузки images.json, пробуем прямую загрузку:', error);
-                // Пробуем загрузить напрямую, если JSON не загрузился
+                console.warn('Error loading images.json, trying direct load:', error);
                 loadHeroImageDirect();
             });
-            // Также пробуем загрузить напрямую через небольшую задержку
             setTimeout(loadHeroImageDirect, 500);
         });
     </script>

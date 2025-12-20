@@ -1,4 +1,3 @@
-// Mobile Navigation Toggle
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
 
@@ -7,7 +6,6 @@ hamburger.addEventListener('click', () => {
     hamburger.classList.toggle('active');
 });
 
-// Close mobile menu when clicking on a link
 document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
         navMenu.classList.remove('active');
@@ -15,14 +13,12 @@ document.querySelectorAll('.nav-link').forEach(link => {
     });
 });
 
-// Smooth scrolling for navigation links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
             const navHeight = document.querySelector('.navbar').offsetHeight;
-            // Для секции about нужен больший отступ, чтобы заголовок был полностью виден
             const extraOffset = target.id === 'about' ? 60 : 20;
             const targetPosition = target.offsetTop - navHeight - extraOffset;
             window.scrollTo({
@@ -33,7 +29,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Lightbox Gallery
 let galleryItems = [];
 let images = [];
 let currentImageIndex = 0;
@@ -44,7 +39,6 @@ const lightboxPrev = document.querySelector('.lightbox-prev');
 const lightboxNext = document.querySelector('.lightbox-next');
 const lightboxCounter = document.querySelector('.lightbox-counter');
 
-// Инициализация галереи (доступна глобально)
 window.initGallery = function() {
     galleryItems = document.querySelectorAll('.gallery-item');
     images = Array.from(galleryItems).map(item => ({
@@ -52,9 +46,7 @@ window.initGallery = function() {
         alt: item.querySelector('img').alt
     }));
 
-    // Open lightbox
     galleryItems.forEach((item, index) => {
-        // Удаляем старые обработчики, если они есть
         const newItem = item.cloneNode(true);
         item.parentNode.replaceChild(newItem, item);
         
@@ -66,16 +58,12 @@ window.initGallery = function() {
         });
     });
     
-    // Обновляем массив после клонирования
     galleryItems = document.querySelectorAll('.gallery-item');
     
-    // Preload images
     preloadImages();
 };
 
-// Инициализация при загрузке страницы (для статических изображений, если они есть)
 document.addEventListener('DOMContentLoaded', () => {
-    // Проверяем, есть ли уже элементы галереи (статические)
     const existingGallery = document.querySelectorAll('.gallery-item');
     if (existingGallery.length > 0) {
         setTimeout(() => {
@@ -84,7 +72,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// Close lightbox
 lightboxClose.addEventListener('click', () => {
     closeLightbox();
 });
@@ -95,7 +82,6 @@ lightbox.addEventListener('click', (e) => {
     }
 });
 
-// Keyboard navigation
 document.addEventListener('keydown', (e) => {
     if (lightbox.classList.contains('active')) {
         if (e.key === 'Escape') {
@@ -108,7 +94,6 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// Navigate lightbox
 function navigateLightbox(direction) {
     if (direction === 'prev') {
         currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
@@ -128,20 +113,17 @@ lightboxNext.addEventListener('click', (e) => {
     navigateLightbox('next');
 });
 
-// Update lightbox image
 function updateLightboxImage() {
     lightboxImage.src = images[currentImageIndex].src;
     lightboxImage.alt = images[currentImageIndex].alt;
     lightboxCounter.textContent = `${currentImageIndex + 1} / ${images.length}`;
 }
 
-// Close lightbox function
 function closeLightbox() {
     lightbox.classList.remove('active');
     document.body.style.overflow = '';
 }
 
-// Scroll animations
 const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -50px 0px'
@@ -155,7 +137,6 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-// Observe elements for fade-in animation
 document.addEventListener('DOMContentLoaded', () => {
     const fadeElements = document.querySelectorAll('.about-content, .gallery-grid, .contact-content');
     fadeElements.forEach(el => {
@@ -164,7 +145,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Navbar background on scroll
 let lastScroll = 0;
 const navbar = document.querySelector('.navbar');
 
@@ -182,7 +162,6 @@ window.addEventListener('scroll', () => {
     lastScroll = currentScroll;
 });
 
-// Parallax effect for hero section (subtle)
 window.addEventListener('scroll', () => {
     const scrolled = window.pageYOffset;
     const hero = document.querySelector('.hero');
@@ -191,7 +170,6 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// Add active state to navigation links based on scroll position
 const sections = document.querySelectorAll('section[id]');
 
 function highlightNavigation() {
@@ -215,7 +193,6 @@ function highlightNavigation() {
 
 window.addEventListener('scroll', highlightNavigation);
 
-// Preload images for better performance
 function preloadImages() {
     if (images && images.length > 0) {
         images.forEach(img => {
@@ -225,3 +202,9 @@ function preloadImages() {
     }
 }
 
+document.addEventListener('DOMContentLoaded', () => {
+    const yearElement = document.getElementById('currentYear');
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+});
