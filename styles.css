@@ -258,23 +258,50 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 60px;
-    align-items: center;
-    margin-top: 60px;
+    align-items: start;
+    margin-top: 50px;
+}
+
+.about-image {
+    animation: fadeInRight 1s ease;
+    align-self: start;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow);
+    transition: transform 0.3s ease;
+    margin: 0 auto;
+    display: block;
+}
+
+.about-image img:hover {
+    transform: scale(1.02);
 }
 
 .about-text {
     animation: fadeInLeft 1s ease;
+    align-self: start;
 }
 
 .about-description {
     font-size: 1.1rem;
-    line-height: 1.8;
+    line-height: 1.9;
     color: var(--text-light);
     margin-bottom: 40px;
 }
 
 .about-description p {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.8rem;
+    text-align: left;
+    padding-bottom: 0.5rem;
 }
 
 .about-description p:last-child {
@@ -282,10 +309,38 @@ body {
 }
 
 .about-intro {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     font-weight: 600;
     color: var(--text-dark);
-    margin-bottom: 1.8rem !important;
+    margin-bottom: 2rem !important;
+    text-align: left;
+}
+
+.about-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0 0;
+}
+
+.about-info-list li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.about-info-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+}
+
+.about-info-list .about-important {
+    color: var(--text-dark);
+    font-weight: 600;
 }
 
 .about-fee {
@@ -330,26 +385,6 @@ body {
     font-family: 'Playfair Display', serif;
 }
 
-.about-image {
-    animation: fadeInRight 1s ease;
-}
-
-.about-image img {
-    width: 100%;
-    max-width: 500px;
-    height: auto;
-    max-height: 500px;
-    object-fit: cover;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px var(--shadow);
-    transition: transform 0.3s ease;
-    margin: 0 auto;
-    display: block;
-}
-
-.about-image img:hover {
-    transform: scale(1.02);
-}
 
 .gallery {
     padding: 100px 0;
@@ -672,6 +707,12 @@ body {
     .about-content {
         grid-template-columns: 1fr;
         gap: 40px;
+    }
+
+    .about-image {
+        position: static;
+        max-width: 100%;
+        margin: 0 auto;
     }
 
     .about-image img {
